@@ -1,0 +1,16 @@
+<?php
+$title = "Mi Plantilla PHP";
+
+require __DIR__ . "/../includes/header.php";
+
+$pagina = $_GET['pagina'] ?? 'home';
+
+$archivo = __DIR__ . "/../views/" . $pagina . ".php";
+
+if (file_exists($archivo)) {
+    require $archivo;
+} else {
+    echo "<section class='card'><h2>404</h2><p>Página no encontrada.</p></section>";
+}
+
+require __DIR__ . "/../includes/footer.php";
